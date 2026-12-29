@@ -1,0 +1,13 @@
+/out/
+/target/
+__pycache__/
+*.pyc
+*.iso
+*.qcow2
+*.raw
+*.img
+*.fd
+*.pkg.tar.*
+*.sock
+*.key
+private-keys-v1.d/

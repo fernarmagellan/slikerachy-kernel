@@ -1,0 +1,2 @@
+# Display actual user and guest hostname, not a fixed sample transcript.
+PS1='\u@\h:\w\$ '

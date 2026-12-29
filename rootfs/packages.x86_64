@@ -1,0 +1,17 @@
+base
+linux
+linux-lts
+linux-firmware
+amd-ucode
+intel-ucode
+mkinitcpio
+systemd-boot
+dbus
+polkit
+networkmanager
+iproute2
+iputils
+nftables
+e2fsprogs
+dosfstools
+btrfs-progs

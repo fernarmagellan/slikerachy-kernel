@@ -1,0 +1,19 @@
+[Unit]
+Description=Core OS UEFI boot verification
+ConditionPathIsDirectory=/sys/firmware/efi
+After=myosd.service
+Wants=myosd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/myos/uefi-report
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyS0
+TimeoutStartSec=15s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

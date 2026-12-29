@@ -1,0 +1,21 @@
+#!/usr/bin/sh
+set -eu
+test -d /sys/firmware/efi
+test "$(cat /proc/1/comm)" = systemd
+test "$(cat /proc/sys/kernel/hostname)" = myos
+grep -Fxq 'ID=myos' /etc/os-release
+systemctl -q is-active dbus myosd
+test "$(systemctl show -p User --value myosd)" = myosd
+demo_unit=/etc/systemd/system/myos-demo-serial.service
+if test -e "$demo_unit"; then
+    test -L "$demo_unit" || exit 1
+    test "$(readlink "$demo_unit")" = /dev/null || exit 1
+fi
+json=$(/usr/bin/myosctl --json status)
+case $json in
+  *'"os_id":"myos"'*'"api_major":1'*) ;;
+  *) exit 1;;
+esac
+printf 'MYOS_UEFI_BOOT_OK pid1=%s kernel=%s daemon_user=%s\n' \
+  "$(cat /proc/1/comm)" "$(uname -r)" "$(systemctl show -p User --value myosd)"
+printf '%s\n' "$json"
